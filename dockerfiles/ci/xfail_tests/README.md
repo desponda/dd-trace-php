@@ -229,3 +229,13 @@ Disabled on versions: `8.1+`.
 
 This test checks PHP's handling of excessively large QName prefix in SoapVar (a stress test for edge cases). With ddtrace loaded, the additional memory overhead causes the test to be killed before it can complete, due to hitting memory limits during the stress test.
 
+## `ext/standard/tests/general_functions/phpinfo.phpt`
+
+Disabled on versions: `7.4`.
+
+The test uses greedy `%A` wildcards in its `--EXPECTF--` section, which `run-tests.php` compiles into `.*` with DOTALL mode (`/^$pattern$/s`). When the `phpinfo()` output is large enough, PCRE catastrophic backtracking occurs and `preg_match` returns `false` after exceeding `pcre.backtrack_limit` (default: 1,000,000).
+
+PHP 7.4 is the only affected version because:
+
+1. **PHP 7.4 has a larger phpinfo() output than 7.0-7.3**
+3. **PHP 8.x is unaffected**: the test was rewritten with non-greedy `%r(.*?)%r` patterns
