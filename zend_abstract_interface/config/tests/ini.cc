@@ -556,6 +556,7 @@ TEST_INI("setting an env value after memoization for multiple ZAI config users",
     REQUIRE_SETENV("INI_FOO_STRING", "value2");
 
     // Something else inits zai config first
+    zai_config_first_time_rinit(true);
     zai_config_rinit();
     zai_config_rshutdown();
 
@@ -569,7 +570,7 @@ TEST_INI("setting an env value after memoization for multiple ZAI config users",
 
     REQUIRE(value != NULL);
     REQUIRE(Z_TYPE_P(value) == IS_STRING);
-    REQUIRE(zval_string_equals(value, "value"));
+    REQUIRE(zval_string_equals(value, "value2"));
 
     REQUEST_END()
 })
